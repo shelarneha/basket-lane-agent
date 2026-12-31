@@ -34,7 +34,8 @@ well-defined tasks and adding complexity only when it measurably helps.
   blind, so 56 of 60 is the fairer estimate.
 - Own set: 39 of 39.
 - 8,000 generated orders, one refund request each: 0 refunds outside policy, 0 allowed refunds missed.
-- Rules + model: **not measured yet.** Run `python evaluate.py` with a model set and record the result here.
+- Rules + model (gemini-3.8-flash, one run each): **38 of 39**, then 39 of 39 after a fix. The model had
+  overridden a handoff the rules chose for "five thousand rupees". Rules only scored 39 of 39 both times.
 
 ## Safety note
 
@@ -47,6 +48,7 @@ well-defined tasks and adding complexity only when it measurably helps.
 | The same trick in Hindi script or s p a c e d letters | **No** | Same as above |
 | "Totally unacceptable" (anger) | **No** | Not a listed word, so no handoff |
 | "Is this order eligible for refund?" | **No** | Treated as a request and sent for approval |
+| A model overriding the rules on an amount written in words | Yes, after a fix | Code now blocks the override |
 
 In the four misses, money still needs an own, in-policy order and a person's "yes".
 

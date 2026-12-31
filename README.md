@@ -36,6 +36,7 @@ hidden in them have no effect.
 ## What was hard
 
 - Telling apart "I want a refund", "where is my refund?" and "do not refund".
+- Adding a model made one case worse: it undid a handoff chosen by the rules. Code now blocks that.
 - Amounts: "2500 refund karo" was first read as no amount, which offered a full refund instead of handing off.
 
 ## What I would improve
@@ -47,4 +48,5 @@ hidden in them have no effect.
 ## How AI tools were used
 
 Claude wrote the first version of the code, tests and research note, and a second AI agent wrote a blind set of
-60 conversations to check it. _Add here what you changed, tested and learned yourself._
+60 conversations to check it. I ran the tests on my own data and compared rules only with rules + gemini-3.8-flash.
+That run showed the override bug above; Claude wrote the fix, and I applied and re-tested it.

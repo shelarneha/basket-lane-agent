@@ -39,7 +39,8 @@ def handle(conversation: list[dict], tools: ToolBox, approve: Callable[[dict], b
 
 def _ask_model(facts: Facts, conversation: list[dict]) -> None:
     label = classify(conversation)
-    facts.intent = label["intent"]
+    blocked = facts.no_auto_refund and label["intent"] == "refund"
+    facts.intent = "unclear" if blocked else label["intent"]
     facts.angry = facts.angry or label["angry"]
     facts.suspicious = facts.suspicious or label["suspicious"]
 

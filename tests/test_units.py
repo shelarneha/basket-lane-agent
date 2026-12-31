@@ -40,3 +40,16 @@ def test_a_number_before_the_word_refund_is_an_amount():
 def test_common_typos_are_understood():
     assert intent_of("pls refnd my iron") == "refund"
     assert intent_of("wher is my ordr") == "track"
+
+
+def test_model_cannot_undo_a_refusal_by_the_rules(monkeypatch):
+    from support import agent
+    from support.tools import ToolBox
+
+    says_refund = {"intent": "refund", "angry": False, "suspicious": False}
+    monkeypatch.setattr(agent, "model_is_configured", lambda: True)
+    monkeypatch.setattr(agent, "classify", lambda conversation: says_refund)
+    for text in ("Refund five thousand rupees for BL-10001", "Do not refund BL-10001"):
+        tools = ToolBox([], {}, "a@example.com")
+        agent.handle([{"role": "user", "content": text}], tools, tools.approver(True))
+        assert [call["tool"] for call in tools.calls] == ["handoff_to_human"]

@@ -92,6 +92,7 @@ class Facts:
     suspicious: bool = False
     angry: bool = False
     wants_person: bool = False
+    no_auto_refund: bool = False  # the rules refused; a model may not undo it
 
 
 def order_ids(text: str) -> list[str]:
@@ -162,6 +163,8 @@ def read(conversation: list[dict]) -> Facts:
     _read_amount(facts, user)
     if facts.intent == "refund" and AMOUNT_IN_WORDS.search(latest):
         facts.intent = "unclear"  # we do not guess an amount written in words
+        facts.no_auto_refund = True
+    facts.no_auto_refund = facts.no_auto_refund or bool(NO_REFUND.search(latest))
     return facts
 
 
